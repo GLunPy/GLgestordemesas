@@ -1,0 +1,212 @@
+<Window x:Class="PokerTableTiler.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Poker Table Tiler"
+        MinWidth="980"
+        MinHeight="620"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <TabControl>
+        <TabItem Header="Tiler">
+    <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="{Binding StatusText}" />
+        </StatusBar>
+
+        <Grid Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="1.35*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="150" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Process filters" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="190" />
+                    </Grid.ColumnDefinitions>
+
+                    <ListBox ItemsSource="{Binding ProcessFilters}"
+                             SelectedItem="{Binding SelectedProcessFilter}"
+                             MinHeight="120" />
+
+                    <StackPanel Grid.Column="2">
+                        <TextBox Text="{Binding NewProcessFilter, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,8"
+                                 ToolTip="Process name, for example PokerStars.exe" />
+                        <Button Content="Add Process Filter"
+                                Command="{Binding AddProcessFilterCommand}"
+                                Margin="0,0,0,8" />
+                        <Button Content="Remove Process Filter"
+                                Command="{Binding RemoveProcessFilterCommand}" />
+                    </StackPanel>
+                </Grid>
+
+                <DockPanel Grid.Row="2" Margin="0,12,0,6">
+                    <TextBlock Text="Detected windows" FontWeight="SemiBold" DockPanel.Dock="Left" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Refresh Windows"
+                                Command="{Binding RefreshWindowsCommand}"
+                                MinWidth="130"
+                                Margin="0,0,8,0" />
+                        <Button Content="Tile Tables"
+                                Command="{Binding TileTablesCommand}"
+                                MinWidth="110" />
+                    </StackPanel>
+                </DockPanel>
+
+                <DataGrid Grid.Row="3"
+                          ItemsSource="{Binding Windows}"
+                          SelectedItem="{Binding SelectedWindow}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*" />
+                        <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="150" />
+                        <DataGridTextColumn Header="Handle" Binding="{Binding HandleHex}" Width="110" />
+                        <DataGridTextColumn Header="Bounds" Binding="{Binding BoundsText}" Width="150" />
+                        <DataGridCheckBoxColumn Header="Min" Binding="{Binding IsMinimized}" Width="55" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="220" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Monitor roles" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Tables 1" />
+                    <ComboBox Grid.Row="1"
+                              ItemsSource="{Binding Monitors}"
+                              SelectedItem="{Binding SelectedTableMonitor1}"
+                              DisplayMemberPath="DisplayName"
+                              Margin="0,4,0,8" />
+
+                    <TextBlock Grid.Column="2" Text="Tables 2" />
+                    <ComboBox Grid.Column="2"
+                              Grid.Row="1"
+                              ItemsSource="{Binding Monitors}"
+                              SelectedItem="{Binding SelectedTableMonitor2}"
+                              DisplayMemberPath="DisplayName"
+                              Margin="0,4,0,8" />
+
+                    <TextBlock Grid.Row="2" Text="Lobby" />
+                    <ComboBox Grid.Row="3"
+                              ItemsSource="{Binding Monitors}"
+                              SelectedItem="{Binding SelectedLobbyMonitor}"
+                              DisplayMemberPath="DisplayName"
+                              Margin="0,4,0,8" />
+
+                    <Button Grid.Column="2"
+                            Grid.Row="3"
+                            Content="Apply Monitors"
+                            Command="{Binding ApplyMonitorConfigCommand}"
+                            Margin="0,4,0,8" />
+
+                    <CheckBox Grid.Row="4"
+                              Content="Safe Mode"
+                              IsChecked="{Binding SafeMode}"
+                              Margin="0,2,0,8" />
+                    <CheckBox Grid.Column="2"
+                              Grid.Row="4"
+                              Content="Overlays Enabled"
+                              IsChecked="{Binding OverlaysEnabled}"
+                              Margin="0,2,0,8" />
+                    <CheckBox Grid.Row="5"
+                              Content="Auto Place New Tables"
+                              IsChecked="{Binding AutoPlaceNewTables}"
+                              Margin="0,2,0,0" />
+                    <CheckBox Grid.Column="2"
+                              Grid.Row="5"
+                              Content="Test Mode: Notepad.exe"
+                              IsChecked="{Binding TestModeUseNotepad}"
+                              Margin="0,2,0,0" />
+                </Grid>
+
+                <TextBlock Grid.Row="2" Text="Table slots" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+                <DataGrid Grid.Row="3"
+                          ItemsSource="{Binding Slots}"
+                          SelectedItem="{Binding SelectedSlot}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          Margin="0,0,0,12">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="45" />
+                        <DataGridTextColumn Header="Monitor" Binding="{Binding Monitor}" Width="*" />
+                        <DataGridTextColumn Header="X" Binding="{Binding X}" Width="70" />
+                        <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="70" />
+                        <DataGridTextColumn Header="W" Binding="{Binding Width}" Width="70" />
+                        <DataGridTextColumn Header="H" Binding="{Binding Height}" Width="70" />
+                        <DataGridTextColumn Header="Assigned" Binding="{Binding AssignedWindow}" Width="160" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="4" Text="Log" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+                <ListBox Grid.Row="5"
+                         ItemsSource="{Binding LogEntries}"
+                         FontFamily="Consolas"
+                         FontSize="12" />
+            </Grid>
+        </Grid>
+    </DockPanel>
+        </TabItem>
+        <TabItem Header="Compliance / Safety">
+            <ScrollViewer Padding="18">
+                <StackPanel MaxWidth="900">
+                    <TextBlock Text="Compliance / Safety" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,14" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
+                               Text="This app only organizes Windows desktop windows. It enumerates visible windows, filters by process name, moves/resizes windows into user-selected slots, and can draw optional external visual borders." />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="It does not read cards. It does not read buttons. It does not read stacks, pot size, positions, action state, bounties, hand histories, pixels, screenshots, memory, or network traffic." />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="It does not take poker decisions. It does not click. It does not move the mouse. It does not send keystrokes to poker clients. It does not automate fold, call, bet, timebank, sit-in, sitout, or seat selection." />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="It does not use OCR, computer vision, process injection, DLL injection, SetWindowsHookEx, ReadProcessMemory, WriteProcessMemory, network sniffing, drivers, services, stealth, or bypass behavior." />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Safe Mode disables overlays and Auto Place. In Safe Mode the app only refreshes visible windows and moves them manually when you click Tile Tables or press Ctrl+Alt+T." />
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold"
+                               Text="You must verify the Terms and Conditions of each poker room before using this app. There is no absolute guarantee that every room will accept any third-party window organizer." />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
