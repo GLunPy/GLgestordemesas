@@ -2,7 +2,6 @@ using PokerTableTiler.Models;
 using System;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Media;
 
 namespace PokerTableTiler.Services;
 
@@ -11,7 +10,7 @@ public sealed class OverlayWindow : Window
     public OverlayWindow()
     {
         AllowsTransparency = true;
-        Background = Brushes.Transparent;
+        Background = System.Windows.Media.Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize;
         ShowActivated = false;
         ShowInTaskbar = false;
@@ -20,9 +19,9 @@ public sealed class OverlayWindow : Window
         IsHitTestVisible = false;
         Content = new System.Windows.Controls.Border
         {
-            BorderBrush = Brushes.LimeGreen,
+            BorderBrush = System.Windows.Media.Brushes.LimeGreen,
             BorderThickness = new Thickness(4),
-            Background = Brushes.Transparent
+            Background = System.Windows.Media.Brushes.Transparent
         };
     }
 
